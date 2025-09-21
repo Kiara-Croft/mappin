@@ -1,0 +1,142 @@
+ :root {
+  --primary-color: hsl(184, 57%, 51%);
+  --text-color: #fff;
+  --dropdown-bg: hsl(184, 57%, 41%);
+  --dropdown-hover: hsl(184, 57%, 35%);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+ 
+
+p { font: 1.125em/2 trebuchet ms, tahoma, sans-serif }
+
+code {
+	display: inline-block;
+	padding: 0 .375em .125em;
+	border-radius: 5px;
+	background: #ccc;
+	font: 900 1.125em/1.25 consolas, monaco, monospace
+}
+
+svg {
+  margin-top: 1vh;
+	width: 96vw;
+	height: 77vh;
+   
+}
+
+[d] {
+	fill: #333;
+	transition: .7s;
+	cursor: pointer
+}
+
+[d]:hover { fill: hsl(184, 57%, 51%) }
+
+.msg {
+	height: 2em;
+	
+	&:not(:empty) {
+		padding: .25em .75em;
+		border-radius: 5px;
+		background: #b53;
+		color: #fff
+	}
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--primary-color);
+  height: 12vh;  
+  border-radius: 0 0 5vw 5vw;  
+  color: var(--text-color);
+  position: relative;
+  z-index: 10;
+  padding: 0 4vw;  
+}
+
+.left {
+  flex: 1;
+}
+
+.logoText {
+  font-size: 2vw; 
+  font-weight: bold;
+  margin: 0;
+}
+
+.center {
+  display: flex;
+  flex: 2;
+  justify-content: center;
+  gap: 3vw;  
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navItem {
+  position: relative;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 1.2vw;
+  transition: transform 0.2s ease;
+}
+
+.navItem:hover {
+  transform: scale(1.1);
+}
+
+.right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.logoImg {
+  height: 15vh;
+  width: 25vh;
+}
+ 
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--dropdown-bg);
+  border-radius: 0 0 1vw 1vw;
+  list-style: none;
+  padding: 1vh 0;
+  margin: 0;
+  min-width: 12vw;
+  box-shadow: 0px 1vh 2vh rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.dropdownItem {
+  padding: 1vh 1.5vw;
+  white-space: nowrap;
+  font-size: 1vw;
+  transition: background 0.2s ease;
+}
+
+.dropdownItem:hover {
+  background: var(--dropdown-hover);
+  cursor: pointer;
+  border-radius: 0.5vw;
+}
+ 
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-1vh);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
